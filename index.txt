@@ -1,0 +1,124 @@
+<!-- Fonte Montserrat -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  .custom-form-wrapper {
+    font-family: 'Montserrat', sans-serif;
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 30px 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  .custom-form-wrapper h2 {
+    color: #5a1466;
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 600;
+  }
+
+  .custom-form-wrapper form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .custom-form-wrapper input,
+  .custom-form-wrapper textarea {
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border 0.3s, box-shadow 0.3s;
+  }
+
+  .custom-form-wrapper input:focus,
+  .custom-form-wrapper textarea:focus {
+    border-color: #5a1466;
+    box-shadow: 0 0 5px rgba(90, 20, 102, 0.5);
+    outline: none;
+  }
+
+  .custom-form-wrapper button {
+    padding: 14px 20px;
+    background: #5a1466;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .custom-form-wrapper button:hover {
+    background: #7a3290;
+    transform: translateY(-2px);
+  }
+
+  .confirmation-message {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    background: #e8dfff;
+    border: 2px solid #5a1466;
+    border-radius: 6px;
+    color: #5a1466;
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .custom-form-wrapper {
+      padding: 20px 15px;
+    }
+  }
+</style>
+
+<div class="custom-form-wrapper">
+  <h2>Fale Conosco</h2>
+
+  <div class="confirmation-message" id="confirmationMessage">
+    Sua mensagem foi enviada com sucesso. Em breve nossa equipe entrará em contato.
+  </div>
+
+  <form id="contactForm">
+    <input type="text" name="nome" placeholder="Seu nome" required>
+    <input type="email" name="email" placeholder="Seu e-mail" required>
+    <input type="text" name="assunto" placeholder="Assunto" required>
+    <textarea name="mensagem" rows="5" placeholder="Mensagem" required></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById('contactForm');
+  const confirmation = document.getElementById('confirmationMessage');
+
+  // Cole aqui o URL do seu Web App
+  const scriptURL = "https://script.google.com/macros/s/AKfycbxqPoF2IgniLEamD4bdH4QGY8eFHmSyeBOhrw-3wMidxtBWO-eIhuCYBeIyFfgOlw3B/exec";
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Desativa o botão para evitar múltiplos envios
+    const button = form.querySelector('button');
+    button.disabled = true;
+    button.textContent = 'Enviando...';
+
+    const formData = new FormData(form);
+    const params = new URLSearchParams(formData);
+
+    try {
+      await fetch(scriptURL + "?" + params, { method: 'POST' });
+      form.style.display = 'none';
+      confirmation.style.display = 'block';
+    } catch (error) {
+      alert("Erro ao enviar. Tente novamente mais tarde.");
+      button.disabled = false;
+      button.textContent = 'Enviar';
+      console.error(error);
+    }
+  });
+</script>
